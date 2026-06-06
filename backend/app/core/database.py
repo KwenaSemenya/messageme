@@ -7,6 +7,8 @@ engine = create_async_engine(
     settings.DATABASE_URL,
     echo=False,
     connect_args={"ssl": False},
+    pool_pre_ping=True,
+    pool_recycle=300,
 )
 AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
