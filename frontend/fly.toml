@@ -2,6 +2,10 @@ app = "messageme-frontend"
 primary_region = "jnb"
 
 [build]
+  [build.args]
+    PUBLIC_API_URL = "https://messageme-backend.fly.dev/api"
+    PUBLIC_WS_URL = "wss://messageme-backend.fly.dev"
+    PUBLIC_FRONTEND_URL = "https://messageme-frontend.fly.dev"
 
 [env]
   PORT = "3000"
