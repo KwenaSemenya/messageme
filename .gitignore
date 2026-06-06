@@ -1,0 +1,11 @@
+node_modules/
+.svelte-kit/
+build/
+dist/
+venv/
+__pycache__/
+*.pyc
+.env
+uploads/
+*.egg-info/
+.DS_Store
