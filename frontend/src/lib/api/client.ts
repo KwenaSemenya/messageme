@@ -1,7 +1,8 @@
 import { browser } from '$app/environment';
 import { goto } from '$app/navigation';
+import { PUBLIC_API_URL } from '$env/static/public';
 
-const BASE = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000/api';
+const BASE = PUBLIC_API_URL || 'http://localhost:8000/api';
 
 function getTokens() {
 	if (!browser) return { access: null, refresh: null };

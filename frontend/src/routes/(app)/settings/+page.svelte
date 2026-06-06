@@ -2,8 +2,9 @@
 	import { browser } from '$app/environment';
 	import { currentUser } from '$lib/stores/auth';
 	import { apiRegenerateInvite } from '$lib/api/client';
+	import { PUBLIC_FRONTEND_URL } from '$env/static/public';
 
-	const FRONTEND = browser ? window.location.origin : 'http://localhost:5173';
+	const FRONTEND = PUBLIC_FRONTEND_URL || (browser ? window.location.origin : 'http://localhost:5173');
 
 	let toast = $state('');
 	let regenerating = $state(false);

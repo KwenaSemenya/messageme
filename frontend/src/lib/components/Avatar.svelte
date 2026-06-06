@@ -1,5 +1,6 @@
 <script lang="ts">
-	const API = import.meta.env.PUBLIC_API_URL?.replace('/api', '') ?? 'http://localhost:8000';
+	import { PUBLIC_API_URL } from '$env/static/public';
+	const API = (PUBLIC_API_URL || 'http://localhost:8000/api').replace('/api', '');
 
 	let {
 		src = null,

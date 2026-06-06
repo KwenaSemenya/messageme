@@ -7,9 +7,10 @@
 	import { apiGetMessages, apiMarkRead } from '$lib/api/client';
 	import Avatar from '$lib/components/Avatar.svelte';
 	import type { Message, ConversationOut } from '$lib/types';
+	import { PUBLIC_WS_URL, PUBLIC_API_URL } from '$env/static/public';
 
-	const WS_BASE = import.meta.env.PUBLIC_WS_URL ?? 'ws://localhost:8000';
-	const API_BASE = import.meta.env.PUBLIC_API_URL?.replace('/api', '') ?? 'http://localhost:8000';
+	const WS_BASE = PUBLIC_WS_URL || 'ws://localhost:8000';
+	const API_BASE = (PUBLIC_API_URL || 'http://localhost:8000/api').replace('/api', '');
 
 	const convId = $derived($page.params.id);
 	const conv = $derived($conversations.find((c) => c.id === convId) as ConversationOut | undefined);

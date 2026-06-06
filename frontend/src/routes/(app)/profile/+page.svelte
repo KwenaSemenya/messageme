@@ -3,8 +3,9 @@
 	import { apiUpdateMe, apiUploadAvatar, apiRegenerateInvite } from '$lib/api/client';
 	import Avatar from '$lib/components/Avatar.svelte';
 	import { browser } from '$app/environment';
+	import { PUBLIC_FRONTEND_URL } from '$env/static/public';
 
-	const FRONTEND = browser ? window.location.origin : 'http://localhost:5173';
+	const FRONTEND = PUBLIC_FRONTEND_URL || (browser ? window.location.origin : 'http://localhost:5173');
 
 	let displayName = $state($currentUser?.display_name ?? '');
 	let showLastSeen = $state($currentUser?.show_last_seen ?? true);
